@@ -1,5 +1,11 @@
 ﻿# RigScouter experiments
 
+## 2026-12-31 — Scope review for commit 2
+
+Compared the first design with job 9047. Drive snapshots cannot identify a tested gaming PC configuration, its benchmark settings or its validation outcome. Retired that draft from the active project. The weekly quality view will track system test outcomes when logs are available. No factory or return records were obtained. The five contract reviews below describe the retired design.
+
+Local HTML checks passed for nesting, internal anchors, SVG references and four disclosure panels. The sandbox could not access the pytest temporary directory. Running the unchanged storage test under the repository owner's account passed (1/1).
+
 ## 2026-12-31 — Contract review 1
 
 Engineering support manually checked the owner's draft against hypothetical records. Observing the same drive on two days causes a collision under the proposed serial-only key. Reimporting one day's record is indistinguishable under that key. Line 24 also turns validation errors into hardware failures. Revision and recheck pending. No real measurements were used.

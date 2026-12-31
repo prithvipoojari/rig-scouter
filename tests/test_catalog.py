@@ -31,7 +31,7 @@ def test_reviewed_catalog_replays_after_reopening(tmp_path):
         counts = load_catalog(db)
         assert all(count > 0 for count in counts.values())
     with duckdb.connect(path) as db:
-        assert load_catalog(db) == {"sources": 0, "configurations": 0, "offers": 0}
+        assert load_catalog(db) == dict.fromkeys(counts, 0)
         assert db.execute("SELECT count(*) FROM offer_history").fetchone() == (counts["offers"],)
 
 

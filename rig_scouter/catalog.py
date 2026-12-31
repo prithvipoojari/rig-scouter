@@ -9,6 +9,7 @@ import duckdb
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "catalog" / "market.toml"
+COMPONENTS = ROOT / "catalog" / "components.toml"
 SCHEMA = ROOT / "sql" / "catalog.sql"
 DATABASE = ROOT / "data" / "rig_scouter.duckdb"
 
@@ -18,6 +19,10 @@ KEYS = {
     "sources": ("source_id",),
     "configurations": ("config_id",),
     "offers": ("source_id", "config_id", "seller", "market", "currency", "terms"),
+    "processors": ("cpu",),
+    "boards": ("motherboard",),
+    "graphics_cards": ("card",),
+    "chassis": ("case_sku",),
 }
 
 
@@ -67,17 +72,29 @@ def import_table(db, table, records):
     return inserted
 
 
-def load_catalog(db, path=CATALOG):
-    """Apply all three sections together or leave the previous catalog intact."""
+def read_batch(path, tables):
     with path.open("rb") as stream:
         batch = tomllib.load(stream)
-    if batch.keys() != KEYS.keys():
-        raise ValueError("Expected sources, configurations and offers sections")
+    if batch.keys() != tables or not isinstance(batch["sources"], list):
+        raise ValueError(f"Invalid sections in {path.name}. Expected {sorted(tables)}")
+    return batch
+
+
+def load_catalog(db, path=None, *, components=None):
+    """Load both reviewed files atomically. Custom markets opt into part data."""
+    if path is None:
+        path = CATALOG
+        components = components or COMPONENTS
+    batch = read_batch(path, {"sources", "configurations", "offers"})
+    if components is not None:
+        parts = read_batch(components, {"sources", "processors", "boards", "graphics_cards", "chassis"})
+        batch["sources"].extend(parts.pop("sources"))
+        batch.update(parts)
 
     db.begin()
     try:
         db.execute(SCHEMA.read_text(encoding="utf-8"))
-        counts = {table: import_table(db, table, batch[table]) for table in KEYS}
+        counts = {table: import_table(db, table, batch[table]) for table in KEYS if table in batch}
         db.commit()
     except Exception:
         db.rollback()

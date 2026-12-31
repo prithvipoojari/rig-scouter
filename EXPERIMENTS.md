@@ -1,5 +1,13 @@
 ﻿# RigScouter experiments
 
+## 2026-12-31 — Commit 5 system catalog and component checks
+
+- Reviewed nine US offers and nine manufacturer part records. The [catalog notes](catalog/README.md) explain the source links and terms. Eight systems list an RTX 5070 Ti and one lists an RTX 5080. No new benchmarks were collected.
+- Upgraded the existing one-offer DuckDB file without replacing it. The importer added 17 sources, eight builds, eight offers and nine parts. The first price remained 309999 cents for CS-9050166-NA. Replay added zero rows in all seven tables.
+- Only three configurations have an exact match to a sourced motherboard. Across two proposed processors per system, 3 of 18 socket checks were conditional, 3 had conflicting sockets and 12 lacked evidence. These counts include original CPUs and do not describe observed system failures.
+- Of four candidate card and case pairs, one exceeded the published length limit by 16 mm. The other three remain conditional. These are specification comparisons only.
+- Review found that inconsistent socket spelling could produce a false mismatch. Restricted the pilot to canonical AM5 and LGA1851 labels. All 38 local tests passed, including missing dimensions, exact clearance, laptop exclusion and cross-file rollback.
+
 ## 2026-12-31 — Commit 4 reproducibility and CI
 
 - Exported the staged files to an isolated directory, installed the pinned requirements into a new Windows Python 3.14 environment and ran pip check. No dependency conflicts. All 30 tests passed without a preexisting database or private inputs.

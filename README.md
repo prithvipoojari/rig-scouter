@@ -7,10 +7,20 @@ RigScouter will compare exact ORIGIN PC and VENGEANCE configurations with compet
 where compatible evidence exists. The project follows the four responsibilities
 in CORSAIR's Systems Analytics Intern posting (9047).
 
-The current release includes a static overview and a local DuckDB catalog.
-The first record comes from [CORSAIR's US listing for SKU CS-9050166-NA](https://www.corsair.com/us/en/p/gaming-computers/cs-9050166-na/vengeance-i7600-gaming-pc-intel-core-ultra-7-270k-geforce-rtx-5070-ti-32gb-ddr5-1tb-ssd-win11-home-cs-9050166-na),
-accessed December 31, 2026. Prices are snapshots. The analyses below are planned.
-No benchmark results have been published.
+The December 31, 2026 [US catalog](catalog/market.toml) covers nine desktop
+configurations across six brands. Prices reflect the listed purchase terms
+on that date. No benchmark results have been published.
+
+## Rig Builder & Validation
+
+Two [local DuckDB checks](catalog/README.md#component-checks) screen proposed
+CPU swaps and graphics card lengths using [manufacturer specifications](catalog/components.toml).
+Three of the nine systems have a matching motherboard record. The others
+return insufficient information for CPU swaps. A matching socket or length
+within the case limit still requires further checks.
+
+The interactive builder is planned after the comparison dashboard. Proposed
+parts will stay separate from purchased configurations and measured results.
 
 ## Decisions and evidence
 
@@ -29,7 +39,8 @@ Synthetic fixtures are for testing only.
 
 1. Capture exact configurations and dated offers in the [market catalog](catalog/market.toml).
 2. Record runs, test events and independently reported benchmarks, then validate matches.
-3. Publish the comparator first, followed by claim checks, weekly quality and verified reports.
+3. Publish the system comparator, then add interactive component swaps.
+4. Deliver claim checks, weekly quality monitoring and verified reports.
 
 Python and DuckDB will prepare small reviewed exports for browser-side filtering.
 GitHub Pages serves `docs/` from `main`. Price collection is manual.
@@ -56,7 +67,7 @@ py -3.14 -m venv .venv
 ```
 
 The importer reads the reviewed catalog offline and creates `data/rig_scouter.duckdb`.
-Run it twice. The second import should insert zero rows across all three tables.
+Run it twice. The second import should insert zero rows across all seven tables.
 Keep databases and private records under the ignored `data/` directory.
 
 See the [catalog contract](catalog/README.md) for capture rules and an example

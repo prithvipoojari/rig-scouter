@@ -1,4 +1,4 @@
-# Public manufacturer listing. All prices are in cents, before checkout.
+# Public US listings. All prices are in cents, before checkout and optional coupons.
 [[sources]]
 source_id = "corsair-us-cs-9050166-na-20261231"
 publisher = "CORSAIR"
@@ -35,3 +35,296 @@ terms = "standalone"
 stock = "in_stock"
 price_cents = 309999
 regular_price_cents = 329999
+
+[[sources]]
+source_id = "corsair-cs-9050159-na-20261231"
+publisher = "CORSAIR"
+url = "https://www.corsair.com/us/en/p/gaming-computers/cs-9050159-na/vengeance-a7500-gaming-pc-amd-ryzen-7-9800x3d-geforce-rtx-5070-ti-32gb-ddr5-1tb-m2-ssd-win11-home-cs-9050159-na"
+accessed_on = 2026-12-31
+
+[[configurations]]
+config_id = "corsair-cs-9050159-na-v1"
+spec_source_id = "corsair-cs-9050159-na-20261231"
+manufacturer = "CORSAIR"
+lineup = "VENGEANCE"
+model = "a7500"
+sku = "CS-9050159-NA"
+revision = 1
+system_type = "desktop"
+cpu = "AMD Ryzen 7 9800X3D"
+gpu = "NVIDIA GeForce RTX 5070 Ti"
+ram_gb = 32
+ram_detail = "2 x 16 GB DDR5"
+storage_gb = 1000
+storage_detail = "1 TB NVMe SSD"
+motherboard = "X870"
+psu_watts = 850
+cooling = "NAUTILUS 240 mm liquid CPU cooler, air-cooled GPU"
+warranty_months = 24
+
+[[offers]]
+source_id = "corsair-cs-9050159-na-20261231"
+config_id = "corsair-cs-9050159-na-v1"
+seller = "CORSAIR"
+market = "US"
+currency = "USD"
+terms = "standalone"
+stock = "in_stock"
+price_cents = 329999
+
+[[sources]]
+source_id = "origin-pc-neuron-4500x-rts-9010105-20261231"
+publisher = "ORIGIN PC"
+url = "https://www.originpc.com/prebuilt-gaming-pc/"
+accessed_on = 2026-12-31
+
+[[configurations]]
+config_id = "origin-pc-neuron-4500x-rts-9010105-v1"
+spec_source_id = "origin-pc-neuron-4500x-rts-9010105-20261231"
+manufacturer = "ORIGIN PC"
+lineup = "NEURON"
+model = "4500X"
+sku = "neuron-4500x-rts-9010105"
+revision = 1
+system_type = "desktop"
+cpu = "AMD Ryzen 7 9800X3D"
+gpu = "NVIDIA GeForce RTX 5080"
+ram_gb = 32
+ram_detail = "DDR5"
+storage_gb = 2000
+storage_detail = "2 TB NVMe SSD"
+motherboard = "B850 WiFi"
+cooling = "CORSAIR iCUE LINK TITAN 360"
+warranty_months = 24
+
+[[offers]]
+source_id = "origin-pc-neuron-4500x-rts-9010105-20261231"
+config_id = "origin-pc-neuron-4500x-rts-9010105-v1"
+seller = "ORIGIN PC"
+market = "US"
+currency = "USD"
+terms = "bundle with MSI gaming monitor"
+stock = "unknown"
+price_cents = 364900
+regular_price_cents = 369900
+
+[[sources]]
+source_id = "ibuypower-rdy-trace-x-rgb-b01-20261231"
+publisher = "iBUYPOWER"
+url = "https://www.ibuypower.com/store/rdy-trace-x-rgb-b01"
+accessed_on = 2026-12-31
+
+[[configurations]]
+config_id = "ibuypower-rdy-trace-x-rgb-b01-v1"
+spec_source_id = "ibuypower-rdy-trace-x-rgb-b01-20261231"
+manufacturer = "iBUYPOWER"
+lineup = "RDY"
+model = "Trace X RGB B01"
+sku = "RDY Trace X RGB B01"
+revision = 1
+system_type = "desktop"
+cpu = "Intel Core Ultra 7 270K Plus"
+gpu = "NVIDIA GeForce RTX 5070 Ti"
+ram_gb = 32
+ram_detail = "2 x 16 GB DDR5-6000"
+storage_gb = 2000
+storage_detail = "2 TB M.2 NVMe SSD"
+motherboard = "ASUS Z890 MAX GAMING WIFI7"
+psu_watts = 850
+cooling = "iBUYPOWER 360 mm ARGB liquid CPU cooler"
+warranty_months = 36
+
+[[offers]]
+source_id = "ibuypower-rdy-trace-x-rgb-b01-20261231"
+config_id = "ibuypower-rdy-trace-x-rgb-b01-v1"
+seller = "iBUYPOWER"
+market = "US"
+currency = "USD"
+terms = "standalone"
+stock = "unknown"
+price_cents = 299900
+regular_price_cents = 329900
+
+[[sources]]
+source_id = "ibuypower-rdy-y50-r01v4-20261231"
+publisher = "iBUYPOWER"
+url = "https://www.ibuypower.com/store/rdy-y50-r01v4"
+accessed_on = 2026-12-31
+
+[[configurations]]
+config_id = "ibuypower-rdy-y50-r01v4-v1"
+spec_source_id = "ibuypower-rdy-y50-r01v4-20261231"
+manufacturer = "iBUYPOWER"
+lineup = "RDY"
+model = "Y50 R01V4"
+sku = "RDY Y50 R01V4"
+revision = 1
+system_type = "desktop"
+cpu = "AMD Ryzen 7 9800X3D"
+gpu = "NVIDIA GeForce RTX 5070 Ti"
+ram_gb = 32
+ram_detail = "2 x 16 GB DDR5-6000"
+storage_gb = 2000
+storage_detail = "2 TB Gen4 M.2 NVMe SSD"
+motherboard = "MSI PRO X870E-P WIFI"
+psu_watts = 850
+cooling = "iBUYPOWER 360 mm ARGB liquid CPU cooler"
+warranty_months = 36
+
+[[offers]]
+source_id = "ibuypower-rdy-y50-r01v4-20261231"
+config_id = "ibuypower-rdy-y50-r01v4-v1"
+seller = "iBUYPOWER"
+market = "US"
+currency = "USD"
+terms = "standalone, GPU ships uninstalled"
+stock = "unknown"
+price_cents = 319900
+regular_price_cents = 344900
+
+[[sources]]
+source_id = "cyberpowerpc-et99771-20261231"
+publisher = "CyberPowerPC"
+url = "https://www.cyberpowerpc.com/system/Prebuilt-PC-GXL-99771/"
+accessed_on = 2026-12-31
+
+[[configurations]]
+config_id = "cyberpowerpc-et99771-v1"
+spec_source_id = "cyberpowerpc-et99771-20261231"
+manufacturer = "CyberPowerPC"
+lineup = "Prebuilt PC GXL"
+model = "99771"
+sku = "ET99771"
+revision = 1
+system_type = "desktop"
+cpu = "Intel Core Ultra 7 270K Plus"
+gpu = "NVIDIA GeForce RTX 5070 Ti"
+ram_gb = 32
+ram_detail = "DDR5"
+storage_gb = 2000
+storage_detail = "2 TB Gen4 M.2 NVMe SSD"
+motherboard = "B860 DDR5 WiFi"
+psu_watts = 1000
+cooling = "360 mm liquid CPU cooler"
+
+[[offers]]
+source_id = "cyberpowerpc-et99771-20261231"
+config_id = "cyberpowerpc-et99771-v1"
+seller = "CyberPowerPC"
+market = "US"
+currency = "USD"
+terms = "standalone"
+stock = "in_stock"
+price_cents = 284900
+regular_price_cents = 324900
+
+[[sources]]
+source_id = "powerspec-1000003034-20261231"
+publisher = "Micro Center"
+url = "https://www.microcenter.com/product/711512/powerspec-g459-gaming-pc"
+accessed_on = 2026-12-31
+
+[[configurations]]
+config_id = "powerspec-1000003034-v1"
+spec_source_id = "powerspec-1000003034-20261231"
+manufacturer = "PowerSpec"
+lineup = "G"
+model = "G459"
+sku = "1000003034"
+revision = 1
+system_type = "desktop"
+cpu = "Intel Core Ultra 7 270K Plus"
+gpu = "NVIDIA GeForce RTX 5070 Ti"
+ram_gb = 32
+ram_detail = "DDR5-6000"
+storage_gb = 2000
+storage_detail = "2 TB NVMe SSD"
+motherboard = "ASRock Z890-C"
+psu_watts = 850
+cooling = "240 mm AIO"
+warranty_months = 12
+
+[[offers]]
+source_id = "powerspec-1000003034-20261231"
+config_id = "powerspec-1000003034-v1"
+seller = "Micro Center"
+market = "US"
+currency = "USD"
+terms = "in-store pickup only, single unit"
+stock = "unknown"
+price_cents = 279999
+regular_price_cents = 299999
+
+[[sources]]
+source_id = "powerspec-1000003101-20261231"
+publisher = "Micro Center"
+url = "https://www.microcenter.com/product/713597/g767-gaming-pc"
+accessed_on = 2026-12-31
+
+[[configurations]]
+config_id = "powerspec-1000003101-v1"
+spec_source_id = "powerspec-1000003101-20261231"
+manufacturer = "PowerSpec"
+lineup = "G"
+model = "G767"
+sku = "1000003101"
+revision = 1
+system_type = "desktop"
+cpu = "AMD Ryzen 7 9800X3D"
+gpu = "NVIDIA GeForce RTX 5070 Ti"
+ram_gb = 32
+ram_detail = "DDR5-6000"
+storage_gb = 2000
+storage_detail = "2 TB NVMe SSD"
+motherboard = "Gigabyte B850 GAMING WiFi6"
+psu_watts = 850
+cooling = "360 mm AIO"
+warranty_months = 12
+
+[[offers]]
+source_id = "powerspec-1000003101-20261231"
+config_id = "powerspec-1000003101-v1"
+seller = "Micro Center"
+market = "US"
+currency = "USD"
+terms = "in-store pickup only, single unit"
+stock = "unknown"
+price_cents = 289999
+regular_price_cents = 349999
+
+[[sources]]
+source_id = "alienware-dact1250-9216bl-20261231"
+publisher = "Micro Center"
+url = "https://www.microcenter.com/product/698045/aurora-act1250-gaming-pc"
+accessed_on = 2026-12-31
+
+[[configurations]]
+config_id = "alienware-dact1250-9216bl-v1"
+spec_source_id = "alienware-dact1250-9216bl-20261231"
+manufacturer = "Alienware"
+lineup = "Aurora"
+model = "ACT1250"
+sku = "DACT1250-9216BL"
+revision = 1
+system_type = "desktop"
+cpu = "Intel Core Ultra 9 285"
+gpu = "NVIDIA GeForce RTX 5070 Ti"
+ram_gb = 32
+ram_detail = "2 x 16 GB DDR5-5200"
+storage_gb = 1000
+storage_detail = "1 TB NVMe SSD"
+motherboard = "Intel Z890"
+psu_watts = 1000
+cooling = "240 mm liquid CPU cooler"
+warranty_months = 12
+
+[[offers]]
+source_id = "alienware-dact1250-9216bl-20261231"
+config_id = "alienware-dact1250-9216bl-v1"
+seller = "Micro Center"
+market = "US"
+currency = "USD"
+terms = "in-store pickup only, single unit"
+stock = "unknown"
+price_cents = 249999
+regular_price_cents = 419999

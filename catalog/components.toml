@@ -1,0 +1,118 @@
+# Manufacturer specifications for candidate parts. No prebuilt GPU board is assumed.
+
+[[sources]]
+source_id = "intel-270k-plus-20261231"
+publisher = "Intel"
+url = "https://www.intel.com/content/www/us/en/products/sku/245692/intel-core-ultra-7-processor-270k-plus-36m-cache-up-to-5-50-ghz/specifications.html"
+accessed_on = 2026-12-31
+
+[[processors]]
+source_id = "intel-270k-plus-20261231"
+cpu = "Intel Core Ultra 7 270K Plus"
+socket = "LGA1851"
+
+[[sources]]
+source_id = "amd-9800x3d-20261231"
+publisher = "AMD"
+url = "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9800x3d.html"
+accessed_on = 2026-12-31
+
+[[processors]]
+source_id = "amd-9800x3d-20261231"
+cpu = "AMD Ryzen 7 9800X3D"
+socket = "AM5"
+
+[[sources]]
+source_id = "asus-z890-max-20261231"
+publisher = "ASUS"
+url = "https://www.asus.com/motherboards-components/motherboards/others/z890-max-gaming-wifi7/techspec/"
+accessed_on = 2026-12-31
+
+[[boards]]
+source_id = "asus-z890-max-20261231"
+motherboard = "ASUS Z890 MAX GAMING WIFI7"
+socket = "LGA1851"
+memory_type = "DDR5"
+memory_slots = 4
+board_max_ram_gb = 256
+form_factor = "ATX"
+
+[[sources]]
+source_id = "msi-pro-x870e-p-20261231"
+publisher = "MSI"
+url = "https://us.msi.com/Motherboard/PRO-X870E-P-WIFI/Specification"
+accessed_on = 2026-12-31
+
+[[boards]]
+source_id = "msi-pro-x870e-p-20261231"
+motherboard = "MSI PRO X870E-P WIFI"
+socket = "AM5"
+memory_type = "DDR5"
+memory_slots = 4
+board_max_ram_gb = 256
+form_factor = "ATX"
+
+[[sources]]
+source_id = "asrock-z890-c-20261231"
+publisher = "ASRock"
+url = "https://www.asrock.com/mb/Intel/Z890-C/index.us.asp"
+accessed_on = 2026-12-31
+
+[[boards]]
+source_id = "asrock-z890-c-20261231"
+motherboard = "ASRock Z890-C"
+socket = "LGA1851"
+memory_type = "DDR5"
+memory_slots = 4
+board_max_ram_gb = 256
+form_factor = "ATX"
+
+[[sources]]
+source_id = "msi-5070ti-ventus-3x-oc-20261231"
+publisher = "MSI"
+url = "https://www.msi.com/Graphics-Card/GeForce-RTX-5070-Ti-16G-VENTUS-3X-OC/Specification"
+accessed_on = 2026-12-31
+
+[[graphics_cards]]
+source_id = "msi-5070ti-ventus-3x-oc-20261231"
+card = "MSI GeForce RTX 5070 Ti 16G VENTUS 3X OC"
+length_mm = 303
+recommended_psu_watts = 750
+power_connectors = "1 x 16-pin"
+
+[[sources]]
+source_id = "msi-5080-gaming-trio-oc-20261231"
+publisher = "MSI"
+url = "https://www.msi.com/Graphics-Card/GeForce-RTX-5080-16G-GAMING-TRIO-OC/Specification"
+accessed_on = 2026-12-31
+
+[[graphics_cards]]
+source_id = "msi-5080-gaming-trio-oc-20261231"
+card = "MSI GeForce RTX 5080 16G GAMING TRIO OC"
+length_mm = 338
+recommended_psu_watts = 850
+power_connectors = "1 x 16-pin"
+
+[[sources]]
+source_id = "corsair-3500x-20261231"
+publisher = "CORSAIR"
+url = "https://www.corsair.com/us/en/p/pc-cases/cc-9011276-ww/3500x-mid-tower-pc-case-cc-9011276-ww"
+accessed_on = 2026-12-31
+
+[[chassis]]
+source_id = "corsair-3500x-20261231"
+case_sku = "CC-9011276-WW"
+case_model = "CORSAIR 3500X"
+max_gpu_length_mm = 425
+
+[[sources]]
+source_id = "fractal-terra-graphite-20261231"
+publisher = "Fractal Design"
+url = "https://www.fractal-design.com/products/cases/terra-series/terra/terra-graphite/"
+accessed_on = 2026-12-31
+
+[[chassis]]
+source_id = "fractal-terra-graphite-20261231"
+case_sku = "FD-C-TER1N-01"
+case_model = "Fractal Design Terra Graphite"
+max_gpu_length_mm = 322

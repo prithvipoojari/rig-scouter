@@ -1,8 +1,28 @@
 # Market catalog contract
 
-[market.toml](market.toml) contains the source register, configurations and dated
-offers. The [SQL schema](../sql/catalog.sql) enforces keys and units. The
-[importer](../rig_scouter/catalog.py) binds input values as parameters.
+[market.toml](market.toml) contains configurations and dated offers.
+[components.toml](components.toml) holds separately sourced retail parts.
+Each file lists its sources. The [importer](../rig_scouter/catalog.py) loads
+both in one transaction using the [SQL schema](../sql/catalog.sql).
+
+## US sample and purchase terms
+
+The December 31, 2026 sample includes two CORSAIR VENGEANCE builds, one
+ORIGIN PC NEURON, two iBUYPOWER RDY builds, one CyberPowerPC, two PowerSpec
+systems and one Alienware Aurora. This is a targeted sample of 32 GB desktops.
+It cannot establish market-wide price or performance rankings.
+
+- [ORIGIN PC](https://www.originpc.com/prebuilt-gaming-pc/) includes a monitor. The build ID
+  `neuron-4500x-rts-9010105` identifies the first Ryzen 7 9800X3D / RTX 5080
+  NEURON 4500X card in the public page markup. The second color variant
+  is excluded. No value is subtracted for the monitor. The two-year warranty
+  is parts replacement. The page names an RM1000x without specifying wattage.
+- The three Micro Center offers require in-store pickup. Stock is unknown
+  without a selected store. Use the single-unit price.
+- The [RDY Y50](https://www.ibuypower.com/store/rdy-y50-r01v4) ships its graphics card uninstalled.
+  An add-to-cart button alone does not establish stock. The
+  [CyberPowerPC](https://www.cyberpowerpc.com/system/Prebuilt-PC-GXL-99771/) amount excludes optional checkout coupons.
+  Labor-only coverage is not entered as a parts warranty.
 
 ## Record a listing
 
@@ -60,3 +80,39 @@ on the same page on one day. Do not invent a new key to bypass a conflict.
 The loader is append-only. Removing a TOML row will not erase a stored record.
 Review corrections in Git and rebuild into a fresh database, preserving the
 old file for comparison.
+
+## Component checks
+
+Run the importer first, then query these views in `data/rig_scouter.duckdb`.
+Neither view changes a listing or transfers an FPS result to a proposed build.
+Join each source ID to `sources.source_id` to inspect the cited URL and date.
+
+```sql
+SELECT listed_cpu, candidate_cpu, motherboard, board_socket, cpu_socket,
+       socket_result, board_source_id, cpu_source_id
+FROM cpu_socket_checks
+WHERE config_id = 'ibuypower-rdy-trace-x-rgb-b01-v1';
+
+SELECT card, case_model, length_mm, max_gpu_length_mm, margin_mm, length_result,
+       card_source_id, case_source_id
+FROM gpu_length_checks
+ORDER BY margin_mm;
+```
+
+- **Socket** — One row per desktop and candidate CPU, including the original
+  CPU when available. Only an exact normalized motherboard name supplies a
+  socket. The pilot uses AM5 and LGA1851 (Intel FCLGA1851). A chipset alone
+  cannot identify the board. Matching sockets still require a CPU support
+  list, compatible firmware and cooling.
+- **Length** — One row per exact retail graphics card and case. Subtract card
+  length from the case's published GPU limit in millimeters. The
+  [338 mm MSI RTX 5080 GAMING TRIO OC](https://www.msi.com/Graphics-Card/GeForce-RTX-5080-16G-GAMING-TRIO-OC/Specification)
+  exceeds the [Terra Graphite limit of 322 mm](https://www.fractal-design.com/products/cases/terra-series/terra/terra-graphite/)
+  by 16 mm. The GPU family on a prebuilt listing does not identify a retail card.
+- **Interpretation** — A known mismatch is `incompatible`. Missing evidence
+  yields `insufficient_information`. An apparent fit, even at exactly zero
+  margin, is `conditional`. Height, thickness, cable space, radiator placement,
+  power and connectors still need verification. No whole-build approval is issued.
+
+Board memory capacity is a component specification. An OEM can list a lower
+system limit. Never use the board value to promise a supported RAM upgrade.

@@ -32,7 +32,17 @@ Synthetic fixtures are for testing only.
 3. Publish the comparator first, followed by claim checks, weekly quality and verified reports.
 
 Python and DuckDB will prepare small reviewed exports for browser-side filtering.
-GitHub Pages serves `docs/` from `main`. Automated data refresh and validation are pending.
+GitHub Pages serves `docs/` from `main`. Price collection is manual.
+
+## Automated checks
+
+[Catalog checks](https://github.com/prithvipoojari/rig-scouter/actions/workflows/catalog.yml)
+run on pull requests targeting `main` and pushes to `main`. A clean Linux runner
+checks for tracked files matching repository ignore rules, verifies the Python
+dependencies and runs pytest. Tests reload the public catalog into a temporary
+database, check source attribution and verify that replay adds zero records.
+These checks need no private files or API keys. Review the original pages for
+price accuracy and freshness before using the results.
 
 ## Local setup
 

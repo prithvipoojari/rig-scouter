@@ -2,6 +2,7 @@
 
 from datetime import date
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import duckdb
 import pytest
@@ -32,6 +33,15 @@ def test_reviewed_catalog_replays_after_reopening(tmp_path):
     with duckdb.connect(path) as db:
         assert load_catalog(db) == {"sources": 0, "configurations": 0, "offers": 0}
         assert db.execute("SELECT count(*) FROM offer_history").fetchone() == (counts["offers"],)
+
+
+def test_public_register_has_attributed_sources_outside_fixture_domain(db):
+    load_catalog(db)
+    sources = db.execute("SELECT publisher, accessed_on, url FROM sources").fetchall()
+    assert sources
+    for publisher, accessed_on, url in sources:
+        assert publisher.strip() and isinstance(accessed_on, date)
+        assert not urlsplit(url).hostname.endswith(".invalid")
 
 
 def test_history_uses_offer_date_and_preserves_configuration(db, batch):
@@ -121,6 +131,8 @@ def test_conflicting_or_relabelled_records(db, batch, before, after, error):
     ('"https://fixture.invalid/store"', '"https://127.0.0.1/store"', ValueError),
     ('"https://fixture.invalid/store"', '"https://user@fixture.invalid/store"', ValueError),
     ('2026-01-02', '"2026-01-02"', ValueError),
+    ('accessed_on = 2026-01-02', '', duckdb.ConstraintException),
+    ('publisher = "Fixture Shop"', '', duckdb.ConstraintException),
     ('price_cents = 10001', 'price_cents = 0', duckdb.ConstraintException),
     ('price_cents = 10001', 'price_cents = 100.01', ValueError),
     ('price_cents = 10001', 'price_cents = 13000', duckdb.ConstraintException),

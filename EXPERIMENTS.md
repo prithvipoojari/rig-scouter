@@ -1,5 +1,12 @@
 ﻿# RigScouter experiments
 
+## 2026-12-31 — Commit 4 reproducibility and CI
+
+- Exported the staged files to an isolated directory, installed the pinned requirements into a new Windows Python 3.14 environment and ran pip check. No dependency conflicts. All 30 tests passed without a preexisting database or private inputs.
+- The command-line import added one source, one configuration and one offer. A second run added zero records in each table. Tests now reject missing publishers and access dates and check for the synthetic fixture domain in the public register.
+- Ran the workflow's Bash file check on a clean temporary Git index and again after force-adding a synthetic database in that isolated directory. The clean index passed. The second check failed as intended without printing the filename. This does not scan file contents.
+- [Hosted test history](https://github.com/prithvipoojari/rig-scouter/actions/workflows/catalog.yml) records the independent Linux runs. The workflow has read-only repository access and does not refresh prices or deploy Pages.
+
 ## 2026-12-31 — Commit 3 catalog verification
 
 - Recorded one CORSAIR US listing from the [source register](catalog/market.toml). SKU CS-9050166-NA showed USD 3,099.99 with a regular price of USD 3,299.99. The offer excludes the separate peripheral bundle promotion. No game performance was inferred.

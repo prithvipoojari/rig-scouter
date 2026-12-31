@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RigScouter — Gaming PC systems analytics</title>
+  <style>
+    * { box-sizing:border-box }
+    body { margin:0; background:#0b1016; color:#f1f5fa; font:16px/1.55 system-ui,sans-serif }
+    main { width:min(1080px,90%); margin:auto }
+    header,footer { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:25px 0; flex-wrap:wrap }
+    header { border-bottom:1px solid #2b3642; font-size:20px; font-weight:700 }
+    a { color:#9bfad5; font-size:15px; text-underline-offset:5px }
+    span,small { font:600 13px monospace; color:#85ebc2; letter-spacing:.09em }
+    section { padding:clamp(42px,7vw,88px) 0 36px }
+    h1 { max-width:850px; font-size:clamp(36px,6.1vw,74px); line-height:1.04; letter-spacing:-.05em; margin:22px 0 }
+    p,footer { color:#b0bece; margin:0 }
+    section p { max-width:650px; font-size:18px }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); gap:14px }
+    article { background:#121b25; padding:24px; border:1px solid #273747; border-radius:12px }
+    h2 { margin:18px 0 8px; font-size:21px }
+    footer { font-size:13px; margin-top:30px; border-top:1px solid #2b3642 }
+  </style>
+</head>
+<body>
+<main>
+  <header>RigScouter <a href="https://github.com/prithvipoojari/rig-scouter">View on GitHub ↗</a></header>
+  <section>
+    <span>GAMING PC SYSTEMS ANALYTICS</span>
+    <h1>Can we defend a PC performance claim?</h1>
+    <p>RigScouter is in development. The local storage test passes with synthetic data. No measured results have been published.</p>
+  </section>
+  <div class="grid">
+    <article><small>01 / RELIABILITY</small><h2>Spot unusual weeks</h2>
+      <p>Compare drive failures against days observed. Public data-center records can illustrate the method but cannot establish gaming PC return rates.</p></article>
+    <article><small>02 / BENCHMARKS</small><h2>Test a claim</h2>
+      <p>Check repeated runs against a predefined target at the same resolution, settings and benchmark version.</p></article>
+    <article><small>03 / MARKET</small><h2>Compare systems</h2>
+      <p>Match dated prices to tested configurations and flag cases where the evidence cannot support a fair comparison.</p></article>
+  </div>
+  <footer>Independent project by Prithvi Manjunath Poojari. No affiliation with or endorsement by CORSAIR, ORIGIN PC, Backblaze or any other manufacturer.</footer>
+</main>
+</body>
+</html>

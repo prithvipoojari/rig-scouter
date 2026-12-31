@@ -1,0 +1,37 @@
+# Synthetic test records only. The reserved .invalid domain never needs a request.
+[[sources]]
+source_id = "spec-sheet"
+publisher = "Fixture Labs"
+url = "https://fixture.invalid/spec"
+accessed_on = 2026-01-01
+
+[[sources]]
+source_id = "store-01"
+publisher = "Fixture Shop"
+url = "https://fixture.invalid/store"
+accessed_on = 2026-01-02
+
+[[configurations]]
+config_id = "unit-a"
+spec_source_id = "spec-sheet"
+manufacturer = "Fixture Labs"
+lineup = "Test"
+model = "A"
+sku = "0007"
+revision = 1
+system_type = "laptop"
+cpu = "Fixture CPU"
+gpu = "Fixture Laptop GPU"
+ram_gb = 16
+storage_gb = 512
+
+[[offers]]
+source_id = "store-01"
+config_id = "unit-a"
+seller = "Fixture Shop"
+market = "US"
+currency = "USD"
+terms = "standalone"
+stock = "in_stock"
+price_cents = 10001
+regular_price_cents = 12000

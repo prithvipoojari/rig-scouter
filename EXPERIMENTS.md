@@ -1,5 +1,12 @@
 ﻿# RigScouter experiments
 
+## 2026-12-31 — Commit 3 catalog verification
+
+- Recorded one CORSAIR US listing from the [source register](catalog/market.toml). SKU CS-9050166-NA showed USD 3,099.99 with a regular price of USD 3,299.99. The offer excludes the separate peripheral bundle promotion. No game performance was inferred.
+- Loaded the catalog into a fresh DuckDB file. First pass inserted one source, one configuration and one offer. A second run inserted zero rows in each table. The history query returned the expected SKU, UTC date, currency and both amounts in cents.
+- Initial test run had 17 passes and 3 failures. The invalid-price and RAM tests triggered the existing-key conflict check before reaching SQL constraints. Split first-import and conflicting-replay cases. Added checks for unsafe URL formats, currency precision, revised builds and duplicate rows within one batch.
+- Final local run passed 27 tests. Synthetic cases confirmed rollback of a partial batch, preserved two daily prices for one build and kept distinct purchase terms separate. No test fixtures were loaded into the market database.
+
 ## 2026-12-31 — Scope review for commit 2
 
 Compared the first design with job 9047. Drive snapshots cannot identify a tested gaming PC configuration, its benchmark settings or its validation outcome. Retired that draft from the active project. The weekly quality view will track system test outcomes when logs are available. No factory or return records were obtained. The five contract reviews below describe the retired design.

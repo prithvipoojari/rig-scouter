@@ -7,8 +7,10 @@ RigScouter will compare exact ORIGIN PC and VENGEANCE configurations with compet
 where compatible evidence exists. The project follows the four responsibilities
 in CORSAIR's Systems Analytics Intern posting (9047).
 
-The current release includes a static overview and a DuckDB storage smoke test.
-The analyses below are planned. No benchmark results have been published.
+The current release includes a static overview and a local DuckDB catalog.
+The first record comes from [CORSAIR's US listing for SKU CS-9050166-NA](https://www.corsair.com/us/en/p/gaming-computers/cs-9050166-na/vengeance-i7600-gaming-pc-intel-core-ultra-7-270k-geforce-rtx-5070-ti-32gb-ddr5-1tb-ssd-win11-home-cs-9050166-na),
+accessed December 31, 2026. Prices are snapshots. The analyses below are planned.
+No benchmark results have been published.
 
 ## Decisions and evidence
 
@@ -25,8 +27,8 @@ Synthetic fixtures are for testing only.
 
 ## Delivery plan
 
-1. Define configuration, offer, run and test-event records with stable IDs and sources.
-2. Capture dated listings and independently reported benchmarks, then validate matches.
+1. Capture exact configurations and dated offers in the [market catalog](catalog/market.toml).
+2. Record runs, test events and independently reported benchmarks, then validate matches.
 3. Publish the comparator first, followed by claim checks, weekly quality and verified reports.
 
 Python and DuckDB will prepare small reviewed exports for browser-side filtering.
@@ -40,11 +42,16 @@ From the repository root in PowerShell with Python 3.14 installed, run
 py -3.14 -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements.txt
 .\.venv\Scripts\python -m pytest -q
+.\.venv\Scripts\python -m rig_scouter.catalog
 ```
 
-The synthetic Parquet round trip checks that a leading-zero identifier, date and
-failure flag survive storage. Keep raw inputs, databases and private records under
-the ignored `data/` directory.
+The importer reads the reviewed catalog offline and creates `data/rig_scouter.duckdb`.
+Run it twice. The second import should insert zero rows across all three tables.
+Keep databases and private records under the ignored `data/` directory.
+
+See the [catalog contract](catalog/README.md) for capture rules and an example
+query. The test suite uses temporary databases. Synthetic fixtures stay outside
+the market catalog and GitHub Pages.
 
 Independent project by Prithvi Manjunath Poojari. Developed with AI assistance.
 No affiliation with or endorsement by CORSAIR, ORIGIN PC, Backblaze or any other manufacturer.

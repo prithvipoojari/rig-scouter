@@ -1,0 +1,37 @@
+# Public manufacturer listing. All prices are in cents, before checkout.
+[[sources]]
+source_id = "corsair-us-cs-9050166-na-20261231"
+publisher = "CORSAIR"
+url = "https://www.corsair.com/us/en/p/gaming-computers/cs-9050166-na/vengeance-i7600-gaming-pc-intel-core-ultra-7-270k-geforce-rtx-5070-ti-32gb-ddr5-1tb-ssd-win11-home-cs-9050166-na"
+accessed_on = 2026-12-31
+
+[[configurations]]
+config_id = "corsair-cs-9050166-na-v1"
+spec_source_id = "corsair-us-cs-9050166-na-20261231"
+manufacturer = "CORSAIR"
+lineup = "VENGEANCE"
+model = "i7600"
+sku = "CS-9050166-NA"
+revision = 1
+system_type = "desktop"
+cpu = "Intel Core Ultra 7 270K Plus"
+gpu = "NVIDIA GeForce RTX 5070 Ti"
+ram_gb = 32
+ram_detail = "2 x 16 GB DDR5"
+storage_gb = 1000
+storage_detail = "1 TB NVMe SSD"
+motherboard = "B860"
+psu_watts = 850
+cooling = "NAUTILUS 240 mm liquid CPU cooler, air-cooled GPU"
+warranty_months = 24
+
+[[offers]]
+source_id = "corsair-us-cs-9050166-na-20261231"
+config_id = "corsair-cs-9050166-na-v1"
+seller = "CORSAIR"
+market = "US"
+currency = "USD"
+terms = "standalone"
+stock = "in_stock"
+price_cents = 309999
+regular_price_cents = 329999
